@@ -20,6 +20,16 @@ export const games: Game[] = [
     difficulty: "Easy / Medium",
     playTime: "5-15 min",
   },
+  {
+    slug: "aurora-lines",
+    title: "Aurora Lines",
+    description:
+      "Trace a safe route from the aurora source to each beacon. Five hand-built mazes with hints, undo, and keyboard or touch controls.",
+    tags: ["Puzzle", "Route Building", "Keyboard + Touch"],
+    featured: false,
+    difficulty: "Easy to Hard",
+    playTime: "5-10 min",
+  },
 ];
 
 export const getGame = (slug: string): Game | undefined =>

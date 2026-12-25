@@ -2,7 +2,7 @@ import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Clock, Gamepad2, Play, Star } from "lucide-react";
+import { Clock, Gamepad2, Play, Sparkles, Star } from "lucide-react";
 import { Game } from "@/lib/games";
 import { Link } from "react-router-dom";
 
@@ -25,8 +25,12 @@ export function GameCard({ game, className, style }: GameCardProps) {
               loading="lazy"
             />
           ) : (
-            <div className="flex h-full flex-col items-center justify-center gap-3 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-400/40 via-slate-900 to-indigo-950">
-              <Gamepad2 className="h-14 w-14 text-cyan-100 drop-shadow-[0_0_18px_rgba(103,232,249,0.65)]" aria-hidden="true" />
+            <div className={`flex h-full flex-col items-center justify-center gap-3 ${game.slug === "aurora-lines" ? "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-violet-400/40 via-slate-900 to-cyan-950" : "bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-400/40 via-slate-900 to-indigo-950"}`}>
+              {game.slug === "aurora-lines" ? (
+                <Sparkles className="h-14 w-14 text-violet-100 drop-shadow-[0_0_18px_rgba(196,181,253,0.7)]" aria-hidden="true" />
+              ) : (
+                <Gamepad2 className="h-14 w-14 text-cyan-100 drop-shadow-[0_0_18px_rgba(103,232,249,0.65)]" aria-hidden="true" />
+              )}
               <span className="font-bold tracking-[0.2em] text-cyan-50">{game.title.toUpperCase()}</span>
             </div>
           )}

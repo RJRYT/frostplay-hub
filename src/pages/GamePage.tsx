@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Gamepad2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import IceboundCourier from "@/components/games/IceboundCourier";
+import AuroraLines from "@/components/games/AuroraLines";
 import { getGame } from "@/lib/games";
 
 export default function GamePage() {
@@ -34,7 +35,13 @@ export default function GamePage() {
           <h1 className="text-fluid-2xl font-bold gradient-text">{game.title}</h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">{game.description}</p>
         </div>
-        {game.slug === "icebound-courier" ? <IceboundCourier /> : <Navigate to="/404" replace />}
+        {game.slug === "icebound-courier" ? (
+          <IceboundCourier />
+        ) : game.slug === "aurora-lines" ? (
+          <AuroraLines />
+        ) : (
+          <Navigate to="/404" replace />
+        )}
       </main>
     </div>
   );

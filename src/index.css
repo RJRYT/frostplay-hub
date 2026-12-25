@@ -547,12 +547,118 @@
   flex: none;
 }
 
+.aurora-shell {
+  overflow: hidden;
+  border: 1px solid hsl(var(--glass-border));
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 50% 0%, hsl(280 80% 65% / 0.12), transparent 55%),
+    hsl(var(--surface) / 0.9);
+  box-shadow: var(--shadow-glass);
+}
+
+.aurora-board {
+  display: grid;
+  width: min(100%, 34rem);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 4px solid hsl(225 35% 20%);
+  border-radius: 0.8rem;
+  background: hsl(225 35% 20%);
+  box-shadow: 0 1rem 3rem hsl(220 40% 2% / 0.45), 0 0 2rem hsl(275 90% 68% / 0.12);
+  touch-action: manipulation;
+}
+
+.aurora-tile {
+  display: grid;
+  aspect-ratio: 1;
+  min-width: 0;
+  place-items: center;
+  padding: 0;
+  color: hsl(215 35% 90%);
+  font-size: clamp(0.7rem, 4vw, 1.35rem);
+  font-weight: 800;
+  user-select: none;
+}
+
+.aurora-floor {
+  background: linear-gradient(135deg, hsl(227 34% 17%), hsl(226 35% 12%));
+  cursor: pointer;
+}
+
+.aurora-floor:hover:not(:disabled) {
+  background: hsl(258 45% 25%);
+}
+
+.aurora-wall {
+  cursor: not-allowed;
+  background:
+    linear-gradient(145deg, hsl(238 27% 38%), hsl(226 40% 23%) 60%, hsl(225 45% 18%));
+  box-shadow: inset 0 2px 0 hsl(242 75% 84% / 0.12), inset 0 -3px 0 hsl(225 50% 5% / 0.24);
+}
+
+.aurora-path {
+  background: hsl(276 62% 38%);
+  box-shadow: inset 0 0 0 2px hsl(284 100% 80% / 0.32), inset 0 0 1rem hsl(278 95% 70% / 0.3);
+}
+
+.aurora-current {
+  position: relative;
+  z-index: 1;
+  color: white;
+  background: hsl(285 85% 55%);
+  text-shadow: 0 0 0.7rem hsl(287 100% 85%);
+  box-shadow: inset 0 0 0 3px hsl(290 100% 90% / 0.8), 0 0 1rem hsl(285 100% 65% / 0.7);
+}
+
+.aurora-start {
+  color: hsl(190 100% 85%);
+}
+
+.aurora-destination {
+  color: hsl(165 100% 80%);
+  background-color: hsl(165 55% 18%);
+  box-shadow: inset 0 0 0 3px hsl(166 75% 55% / 0.44), inset 0 0 1rem hsl(166 90% 55% / 0.2);
+}
+
+.aurora-hint {
+  animation: aurora-hint-pulse 1.15s ease-in-out infinite alternate;
+  background: hsl(48 85% 45%);
+  color: white;
+}
+
+.aurora-touch-controls {
+  display: none;
+  width: 11rem;
+  height: 8rem;
+  margin: 1rem auto 0;
+  grid-template:
+    ". up ." 1fr
+    "left down right" 1fr
+    / 1fr 1fr 1fr;
+  gap: 0.4rem;
+}
+
+@keyframes aurora-hint-pulse {
+  from { box-shadow: inset 0 0 0 2px hsl(50 100% 85% / 0.6); }
+  to { box-shadow: inset 0 0 1.1rem hsl(50 100% 75% / 0.75); }
+}
+
 @media (max-width: 600px) {
   .courier-shell {
     padding: 0.9rem;
   }
 
+  .aurora-shell {
+    padding: 0.9rem;
+  }
+
   .courier-board {
+    border-width: 3px;
+  }
+
+  .aurora-board {
     border-width: 3px;
   }
 
@@ -570,6 +676,10 @@
   }
 
   .courier-touch-controls {
+    display: grid;
+  }
+
+  .aurora-touch-controls {
     display: grid;
   }
 

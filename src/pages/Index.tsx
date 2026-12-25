@@ -63,9 +63,9 @@ const Index = () => {
             <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="courier-eyebrow">THE PLAYABLE LIBRARY</p>
-                <h2 className="text-fluid-2xl font-bold gradient-text">Choose your next run</h2>
+                <h2 className="text-fluid-2xl font-bold gradient-text">Choose a game</h2>
                 <p className="mt-2 text-muted-foreground">
-                  One finished game at a time. No broken embeds or placeholder listings.
+                  Every listing is playable in the hub. No broken embeds or placeholder games.
                 </p>
               </div>
               <div className="text-sm text-muted-foreground">

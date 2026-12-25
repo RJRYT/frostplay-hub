@@ -11,11 +11,13 @@ npm run dev
 
 Create a production build with `npm run build`, then preview it with `npm run preview`. `npm run lint` checks the project with ESLint.
 
-## Current game
+## Games
 
 **Icebound Courier** is a keyboard- and touch-playable crate-delivery puzzle. Push every crate onto a depot, then reach the exit. It includes seven levels, move counting, undo, restart, and level completion.
 
-Open the game from the library or visit `/games/icebound-courier` in the app.
+**Aurora Lines** is a route-building puzzle. Trace a path around ice walls to connect the source to the beacon. It includes five hand-built mazes, keyboard and touch movement, hints, undo, and restart.
+
+Open the games from the library or visit `/games/icebound-courier` and `/games/aurora-lines` in the app.
 
 ## Adding a game
 
