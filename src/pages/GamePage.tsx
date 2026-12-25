@@ -5,6 +5,8 @@ import IceboundCourier from "@/components/games/IceboundCourier";
 import AuroraLines from "@/components/games/AuroraLines";
 import CometKeeper from "@/components/games/CometKeeper";
 import FrostRunner from "@/components/games/FrostRunner";
+import NeonPuzzle from "@/components/games/NeonPuzzle";
+import CyberDefense from "@/components/games/CyberDefense";
 import { getGame } from "@/lib/games";
 
 export default function GamePage() {
@@ -45,6 +47,10 @@ export default function GamePage() {
           <CometKeeper />
         ) : game.slug === "frost-runner" ? (
           <FrostRunner />
+        ) : game.slug === "neon-puzzle" ? (
+          <NeonPuzzle />
+        ) : game.slug === "cyber-defense" ? (
+          <CyberDefense />
         ) : (
           <Navigate to="/404" replace />
         )}

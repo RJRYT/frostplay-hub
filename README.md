@@ -21,7 +21,11 @@ Create a production build with `npm run build`, then preview it with `npm run pr
 
 **Frost Runner** is an endless runner across a frozen trail. Jump over ice spikes, slide under frost gates, collect shards, and see how far you can go. The run speeds up over time and supports keyboard and touch controls.
 
-Open the games from the library or visit `/games/icebound-courier`, `/games/aurora-lines`, `/games/comet-keeper`, and `/games/frost-runner` in the app.
+**Neon Puzzle** is a touch-friendly block-matching puzzle. Select connected groups of three or more matching neon blocks, clear them, and let the grid fall. Complete five signal levels by reaching each remaining-block target.
+
+**Cyber Defense** is a fictional network-defense strategy game. Place firewall, monitor, and sentinel nodes around a simulated route, earn credits by containing threat waves, and protect the network core through three rounds. The game is entirely self-contained and does not interact with real systems.
+
+Open the games from the library or visit `/games/icebound-courier`, `/games/aurora-lines`, `/games/comet-keeper`, `/games/frost-runner`, `/games/neon-puzzle`, and `/games/cyber-defense` in the app.
 
 ## Adding a game
 

@@ -50,6 +50,26 @@ export const games: Game[] = [
     difficulty: "Easy to Hard",
     playTime: "1-5 min",
   },
+  {
+    slug: "neon-puzzle",
+    title: "Neon Puzzle",
+    description:
+      "Link up matching neon blocks, clear connected groups, and let the grid fall into place. Beat five signal levels by clearing blocks down to each target.",
+    tags: ["Puzzle", "Match Groups", "Touch Friendly"],
+    featured: false,
+    difficulty: "Easy to Hard",
+    playTime: "3-8 min",
+  },
+  {
+    slug: "cyber-defense",
+    title: "Cyber Defense",
+    description:
+      "Protect a fictional network core through three simulated threat waves. Place firewall, monitor, and sentinel nodes, then expand your defense grid with earned credits.",
+    tags: ["Strategy", "Tower Defense", "Touch Friendly"],
+    featured: false,
+    difficulty: "Easy to Hard",
+    playTime: "5-10 min",
+  },
 ];
 
 export const getGame = (slug: string): Game | undefined =>
