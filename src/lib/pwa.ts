@@ -2,10 +2,15 @@ import { Workbox } from 'workbox-window';
 
 interface PWAUpdateEvent {
   type: 'update-available' | 'updated';
-  payload?: any;
+  payload?: unknown;
 }
 
 type PWAEventListener = (event: PWAUpdateEvent) => void;
+
+interface DeferredInstallPrompt extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
 
 class PWAManager {
   private wb: Workbox | null = null;
@@ -13,6 +18,8 @@ class PWAManager {
   private registration: ServiceWorkerRegistration | null = null;
 
   async init() {
+    if (import.meta.env.DEV) return;
+
     if ('serviceWorker' in navigator) {
       this.wb = new Workbox('/frostplay-hub/sw.js');
       
@@ -68,11 +75,12 @@ class PWAManager {
 export const pwaManager = new PWAManager();
 
 // Install prompt handling
-let deferredPrompt: any;
+let deferredPrompt: DeferredInstallPrompt | null = null;
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
+window.addEventListener('beforeinstallprompt', (event) => {
+  const installEvent = event as DeferredInstallPrompt;
+  installEvent.preventDefault();
+  deferredPrompt = installEvent;
 });
 
 export const showInstallPrompt = async (): Promise<boolean> => {
@@ -89,4 +97,4 @@ export const isInstallable = () => !!deferredPrompt;
 
 export const isStandalone = () => 
   window.matchMedia('(display-mode: standalone)').matches ||
-  (window.navigator as any).standalone === true;
+  (window.navigator as Navigator & { standalone?: boolean }).standalone === true;

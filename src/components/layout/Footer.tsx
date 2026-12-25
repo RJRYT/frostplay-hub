@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Heart, Github, Twitter, Mail } from "lucide-react";
+import { Github, Twitter, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function Footer() {
@@ -11,13 +11,9 @@ export function Footer() {
           <div className="space-y-4">
             <h3 className="font-bold text-fluid-lg gradient-text">FrostPlay</h3>
             <p className="text-fluid-sm text-muted-foreground">
-              A modern gaming portfolio showcasing interactive experiences built
-              with React and love for gaming.
+              A growing collection of first-party browser games, built to play
+              right inside the hub.
             </p>
-            <div className="flex items-center gap-1 text-fluid-sm text-muted-foreground">
-              Made with <Heart className="h-4 w-4 text-red-500 animate-pulse" />{" "}
-              by AI
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -33,18 +29,6 @@ export function Footer() {
                 className="block text-fluid-sm text-muted-foreground hover:text-foreground transition-smooth"
               >
                 Browse Games
-              </a>
-              <a
-                href="#featured"
-                className="block text-fluid-sm text-muted-foreground hover:text-foreground transition-smooth"
-              >
-                Featured
-              </a>
-              <a
-                href="/sitemap.xml"
-                className="block text-fluid-sm text-muted-foreground hover:text-foreground transition-smooth"
-              >
-                Sitemap
               </a>
             </nav>
           </div>
@@ -99,8 +83,7 @@ export function Footer() {
 
         <div className="border-t border-glass-border mt-8 pt-8 text-center">
           <p className="text-fluid-sm text-muted-foreground">
-            © 2024 FrostPlay. All rights reserved. • PWA-enabled for offline
-            gaming
+            © {new Date().getFullYear()} FrostPlay. All rights reserved.
           </p>
         </div>
       </div>
@@ -113,7 +96,7 @@ export function Footer() {
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: "FrostPlay",
-            description: "Modern gaming portfolio with offline-first gameplay",
+            description: "A growing collection of browser games built to play inside the hub.",
             url: "https://rjryt.github.io/frostplay-hub",
             author: {
               "@type": "Person",

@@ -2,7 +2,7 @@ import * as React from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Clock, ExternalLink, Play, Star } from "lucide-react";
+import { Clock, Gamepad2, Play, Star } from "lucide-react";
 import { Game } from "@/lib/games";
 import { Link } from "react-router-dom";
 
@@ -13,34 +13,23 @@ interface GameCardProps {
 }
 
 export function GameCard({ game, className, style }: GameCardProps) {
-  const [imageLoaded, setImageLoaded] = React.useState(false);
-  const [imageError, setImageError] = React.useState(false);
-
   return (
     <Card className={`game-card glass-card hover:glow-primary transition-all duration-300 group ${className}`} style={style}>
       <CardHeader className="relative overflow-hidden">
-        <div className="relative aspect-video rounded-lg overflow-hidden bg-muted">
-          {!imageLoaded && !imageError && (
-            <div className="skeleton absolute inset-0" aria-busy="true" aria-label="Loading thumbnail" />
-          )}
-          
-          {!imageError ? (
+        <div className="relative aspect-video rounded-lg overflow-hidden bg-gradient-primary">
+          {game.thumbnail ? (
             <img
               src={game.thumbnail}
               alt={`${game.title} thumbnail`}
-              className={`w-full h-full object-cover transition-all duration-500 group-hover:scale-105 ${
-                imageLoaded ? 'opacity-100' : 'opacity-0'
-              }`}
-              onLoad={() => setImageLoaded(true)}
-              onError={() => setImageError(true)}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               loading="lazy"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-primary flex items-center justify-center">
-              <span className="text-white font-bold text-lg">{game.title}</span>
+            <div className="flex h-full flex-col items-center justify-center gap-3 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-400/40 via-slate-900 to-indigo-950">
+              <Gamepad2 className="h-14 w-14 text-cyan-100 drop-shadow-[0_0_18px_rgba(103,232,249,0.65)]" aria-hidden="true" />
+              <span className="font-bold tracking-[0.2em] text-cyan-50">{game.title.toUpperCase()}</span>
             </div>
           )}
-          
           {game.featured && (
             <div className="absolute top-2 right-2">
               <Badge variant="secondary" className="glass flex items-center gap-1">
@@ -91,21 +80,6 @@ export function GameCard({ game, className, style }: GameCardProps) {
             </Link>
           </Button>
           
-          <Button 
-            variant="outline" 
-            size="icon"
-            className="glass"
-            asChild
-          >
-            <a 
-              href={`/games/${game.slug}`} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              aria-label={`Open ${game.title} in new tab`}
-            >
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          </Button>
         </div>
       </CardContent>
     </Card>

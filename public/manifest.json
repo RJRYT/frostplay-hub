@@ -1,7 +1,7 @@
 {
-  "name": "FrostPlay - Gaming Portfolio",
+  "name": "FrostPlay - Browser Games",
   "short_name": "FrostPlay",
-  "description": "Modern gaming portfolio with offline-first gameplay",
+  "description": "A growing collection of browser games built to play inside the hub.",
   "theme_color": "#00ccff",
   "background_color": "#1a1a2e",
   "display": "standalone",

@@ -16,16 +16,16 @@ export default defineConfig(({ mode }) => ({
     mode === 'development' && componentTagger(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
+      includeAssets: ['favicon.ico'],
       manifest: {
-        name: 'FrostPlay - Gaming Portfolio',
+        name: 'FrostPlay - Browser Games',
         short_name: 'FrostPlay',
-        description: 'Modern gaming portfolio with offline-first gameplay',
+        description: 'A growing collection of browser games built to play inside the hub.',
         theme_color: '#00ccff',
         background_color: '#1a1a2e',
         display: 'standalone',
-        scope: '/',
-        start_url: '/',
+        scope: '/frostplay-hub/',
+        start_url: '/frostplay-hub/',
         icons: [
           {
             src: 'icon-192.png',
@@ -60,17 +60,6 @@ export default defineConfig(({ mode }) => ({
             }
           },
           {
-            urlPattern: /\/games\/.*\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'games-cache',
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 60 * 60 * 24 * 30 // 30 days
-              }
-            }
-          },
-          {
             urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp)$/i,
             handler: 'CacheFirst',
             options: {
@@ -82,9 +71,6 @@ export default defineConfig(({ mode }) => ({
             }
           }
         ]
-      },
-      devOptions: {
-        enabled: true
       }
     })
   ].filter(Boolean),

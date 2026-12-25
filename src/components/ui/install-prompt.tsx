@@ -58,7 +58,7 @@ export function InstallPrompt() {
             </Button>
           </div>
           <CardDescription className="text-sm">
-            Install FrostPlay for offline gaming and better performance
+            Add the FrostPlay game hub to your home screen for quick access
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-0">
