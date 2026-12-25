@@ -3,6 +3,7 @@ import { ArrowLeft, Gamepad2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import IceboundCourier from "@/components/games/IceboundCourier";
 import AuroraLines from "@/components/games/AuroraLines";
+import CometKeeper from "@/components/games/CometKeeper";
 import { getGame } from "@/lib/games";
 
 export default function GamePage() {
@@ -39,6 +40,8 @@ export default function GamePage() {
           <IceboundCourier />
         ) : game.slug === "aurora-lines" ? (
           <AuroraLines />
+        ) : game.slug === "comet-keeper" ? (
+          <CometKeeper />
         ) : (
           <Navigate to="/404" replace />
         )}

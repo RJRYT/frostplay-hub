@@ -645,6 +645,193 @@
   to { box-shadow: inset 0 0 1.1rem hsl(50 100% 75% / 0.75); }
 }
 
+.comet-shell {
+  overflow: hidden;
+  border: 1px solid hsl(var(--glass-border));
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 50% 0%, hsl(340 85% 65% / 0.1), transparent 55%),
+    hsl(var(--surface) / 0.9);
+  box-shadow: var(--shadow-glass);
+}
+
+.comet-gamebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.comet-gamebar h2 {
+  margin-top: 0.2rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 700;
+}
+
+.comet-stats {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.comet-stats > div:not(.comet-lives) {
+  display: grid;
+  justify-items: end;
+}
+
+.comet-stats strong {
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.comet-stats span {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.78rem;
+}
+
+.comet-lives {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.18rem;
+  justify-items: center;
+}
+
+.comet-lives span {
+  grid-column: 1 / -1;
+}
+
+.comet-lives svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.comet-lives .is-alive {
+  fill: hsl(350 95% 68%);
+  color: hsl(350 95% 68%);
+  filter: drop-shadow(0 0 5px hsl(350 95% 68% / 0.5));
+}
+
+.comet-lives .is-lost {
+  color: hsl(var(--muted));
+}
+
+.comet-progress {
+  height: 0.35rem;
+  margin: 0.85rem 0 1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(var(--background));
+}
+
+.comet-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(350 95% 68%));
+  transition: width 0.2s linear;
+}
+
+.comet-arena {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid hsl(220 40% 40% / 0.4);
+  border-radius: 0.9rem;
+  background: hsl(225 45% 7%);
+  box-shadow: inset 0 0 2rem hsl(238 75% 55% / 0.1);
+}
+
+.comet-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  touch-action: none;
+}
+
+.comet-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: hsl(226 50% 5% / 0.58);
+  backdrop-filter: blur(3px);
+  text-align: center;
+}
+
+.comet-overlay-content {
+  display: flex;
+  max-width: 24rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.comet-overlay-mark {
+  color: hsl(190 100% 75%);
+  font-size: 2rem;
+  filter: drop-shadow(0 0 14px hsl(190 100% 65% / 0.75));
+}
+
+.comet-overlay h3 {
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.comet-overlay p {
+  color: hsl(var(--muted-foreground));
+}
+
+.comet-overlay button {
+  margin-top: 0.35rem;
+}
+
+.comet-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.comet-controls p {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.82rem;
+}
+
+.comet-controls kbd {
+  display: inline-block;
+  margin-left: 0.2rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid hsl(var(--glass-border));
+  border-radius: 0.3rem;
+  background: hsl(var(--background) / 0.65);
+  color: hsl(var(--foreground));
+  font-size: 0.7rem;
+}
+
+.comet-pause {
+  flex: none;
+}
+
+.comet-touch-controls {
+  display: none;
+  width: 11rem;
+  height: 8rem;
+  margin: 1rem auto 0;
+  grid-template:
+    ". up ." 1fr
+    "left down right" 1fr
+    / 1fr 1fr 1fr;
+  gap: 0.4rem;
+}
+
+.comet-touch-controls .courier-direction {
+  touch-action: none;
+}
+
 @media (max-width: 600px) {
   .courier-shell {
     padding: 0.9rem;
@@ -654,12 +841,28 @@
     padding: 0.9rem;
   }
 
+  .comet-shell {
+    padding: 0.9rem;
+  }
+
   .courier-board {
     border-width: 3px;
   }
 
   .aurora-board {
     border-width: 3px;
+  }
+
+  .comet-touch-controls {
+    display: grid;
+  }
+
+  .comet-controls {
+    align-items: flex-start;
+  }
+
+  .comet-controls p {
+    font-size: 0.75rem;
   }
 
   .courier-controls {

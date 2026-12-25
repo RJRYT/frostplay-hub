@@ -30,6 +30,16 @@ export const games: Game[] = [
     difficulty: "Easy to Hard",
     playTime: "5-10 min",
   },
+  {
+    slug: "comet-keeper",
+    title: "Comet Keeper",
+    description:
+      "Pilot through three waves of incoming space debris. Dodge asteroids while your ship auto-targets threats, and collect glowing crystals for bonus points.",
+    tags: ["Arcade", "Survival", "Keyboard + Touch"],
+    featured: false,
+    difficulty: "Easy to Hard",
+    playTime: "1-3 min",
+  },
 ];
 
 export const getGame = (slug: string): Game | undefined =>

@@ -17,7 +17,9 @@ Create a production build with `npm run build`, then preview it with `npm run pr
 
 **Aurora Lines** is a route-building puzzle. Trace a path around ice walls to connect the source to the beacon. It includes five hand-built mazes, keyboard and touch movement, hints, undo, and restart.
 
-Open the games from the library or visit `/games/icebound-courier` and `/games/aurora-lines` in the app.
+**Comet Keeper** is an arcade survival game. Dodge incoming asteroids while the ship auto-targets threats, and collect crystals for bonus points. Survive three escalating waves using keyboard or touch controls.
+
+Open the games from the library or visit `/games/icebound-courier`, `/games/aurora-lines`, and `/games/comet-keeper` in the app.
 
 ## Adding a game
 
