@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import IceboundCourier from "@/components/games/IceboundCourier";
 import AuroraLines from "@/components/games/AuroraLines";
 import CometKeeper from "@/components/games/CometKeeper";
+import FrostRunner from "@/components/games/FrostRunner";
 import { getGame } from "@/lib/games";
 
 export default function GamePage() {
@@ -42,6 +43,8 @@ export default function GamePage() {
           <AuroraLines />
         ) : game.slug === "comet-keeper" ? (
           <CometKeeper />
+        ) : game.slug === "frost-runner" ? (
+          <FrostRunner />
         ) : (
           <Navigate to="/404" replace />
         )}

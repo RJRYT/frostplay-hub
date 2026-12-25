@@ -645,6 +645,200 @@
   to { box-shadow: inset 0 0 1.1rem hsl(50 100% 75% / 0.75); }
 }
 
+.frost-runner-shell {
+  overflow: hidden;
+  border: 1px solid hsl(var(--glass-border));
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 50% 0%, hsl(190 90% 65% / 0.12), transparent 55%),
+    hsl(var(--surface) / 0.9);
+  box-shadow: var(--shadow-glass);
+}
+
+.frost-runner-gamebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.frost-runner-gamebar h2 {
+  margin-top: 0.2rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 700;
+}
+
+.frost-runner-stats {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.65rem, 2.5vw, 1.35rem);
+}
+
+.frost-runner-stats > div:not(.frost-runner-lives) {
+  display: grid;
+  justify-items: end;
+}
+
+.frost-runner-stats strong {
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.frost-runner-stats strong small {
+  margin-left: 0.1rem;
+  font-size: 0.7rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.frost-runner-stats span {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.75rem;
+}
+
+.frost-runner-lives {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 0.15rem;
+  justify-items: center;
+}
+
+.frost-runner-lives span {
+  grid-column: 1 / -1;
+}
+
+.frost-runner-lives svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.frost-runner-lives .is-alive {
+  fill: hsl(350 95% 68%);
+  color: hsl(350 95% 68%);
+  filter: drop-shadow(0 0 5px hsl(350 95% 68% / 0.5));
+}
+
+.frost-runner-lives .is-lost {
+  color: hsl(var(--muted));
+}
+
+.frost-runner-best {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0.4rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.frost-runner-best strong {
+  color: hsl(45 100% 74%);
+  font-variant-numeric: tabular-nums;
+}
+
+.frost-runner-arena {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid hsl(190 55% 60% / 0.38);
+  border-radius: 0.9rem;
+  background: hsl(208 40% 13%);
+  box-shadow: inset 0 0 2rem hsl(190 85% 50% / 0.1);
+}
+
+.frost-runner-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  touch-action: none;
+}
+
+.frost-runner-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: hsl(207 45% 7% / 0.52);
+  backdrop-filter: blur(3px);
+  text-align: center;
+}
+
+.frost-runner-overlay-content {
+  display: flex;
+  max-width: 27rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.frost-runner-mark {
+  color: hsl(190 100% 82%);
+  font-size: 2rem;
+  filter: drop-shadow(0 0 14px hsl(190 100% 65% / 0.75));
+}
+
+.frost-runner-overlay h3 {
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.frost-runner-overlay p {
+  color: hsl(var(--muted-foreground));
+}
+
+.frost-runner-overlay button {
+  margin-top: 0.35rem;
+}
+
+.frost-runner-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.frost-runner-controls p {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.82rem;
+}
+
+.frost-runner-controls kbd {
+  display: inline-block;
+  margin-left: 0.2rem;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid hsl(var(--glass-border));
+  border-radius: 0.3rem;
+  background: hsl(var(--background) / 0.65);
+  color: hsl(var(--foreground));
+  font-size: 0.7rem;
+}
+
+.frost-runner-controls p span {
+  margin: 0 0.15rem;
+}
+
+.frost-runner-touch-controls {
+  display: none;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.frost-runner-touch-controls button {
+  min-height: 3rem;
+  touch-action: manipulation;
+}
+
+.frost-runner-touch-controls .frost-runner-jump {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
 .comet-shell {
   overflow: hidden;
   border: 1px solid hsl(var(--glass-border));
@@ -845,6 +1039,10 @@
     padding: 0.9rem;
   }
 
+  .frost-runner-shell {
+    padding: 0.9rem;
+  }
+
   .courier-board {
     border-width: 3px;
   }
@@ -855,6 +1053,38 @@
 
   .comet-touch-controls {
     display: grid;
+  }
+
+  .frost-runner-touch-controls {
+    display: grid;
+  }
+
+  .frost-runner-overlay {
+    padding: 0.5rem;
+  }
+
+  .frost-runner-overlay-content {
+    gap: 0.3rem;
+  }
+
+  .frost-runner-mark {
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  .frost-runner-overlay h3 {
+    font-size: 1.15rem;
+    line-height: 1.15;
+  }
+
+  .frost-runner-overlay p {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .frost-runner-overlay button {
+    min-height: 2.25rem;
+    padding: 0.45rem 1rem;
   }
 
   .comet-controls {

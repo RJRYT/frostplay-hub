@@ -19,7 +19,9 @@ Create a production build with `npm run build`, then preview it with `npm run pr
 
 **Comet Keeper** is an arcade survival game. Dodge incoming asteroids while the ship auto-targets threats, and collect crystals for bonus points. Survive three escalating waves using keyboard or touch controls.
 
-Open the games from the library or visit `/games/icebound-courier`, `/games/aurora-lines`, and `/games/comet-keeper` in the app.
+**Frost Runner** is an endless runner across a frozen trail. Jump over ice spikes, slide under frost gates, collect shards, and see how far you can go. The run speeds up over time and supports keyboard and touch controls.
+
+Open the games from the library or visit `/games/icebound-courier`, `/games/aurora-lines`, `/games/comet-keeper`, and `/games/frost-runner` in the app.
 
 ## Adding a game
 

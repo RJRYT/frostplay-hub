@@ -40,6 +40,16 @@ export const games: Game[] = [
     difficulty: "Easy to Hard",
     playTime: "1-3 min",
   },
+  {
+    slug: "frost-runner",
+    title: "Frost Runner",
+    description:
+      "Dash across the frozen trail, leap over ice spikes, slide under frost gates, and collect golden ice shards. A quick endless run with keyboard and touch controls.",
+    tags: ["Arcade", "Endless Runner", "Keyboard + Touch"],
+    featured: false,
+    difficulty: "Easy to Hard",
+    playTime: "1-5 min",
+  },
 ];
 
 export const getGame = (slug: string): Game | undefined =>
