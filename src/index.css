@@ -1154,6 +1154,7 @@
   padding: 1rem;
   background: hsl(215 50% 5% / 0.64);
   backdrop-filter: blur(3px);
+  pointer-events: none;
   text-align: center;
 }
 
@@ -1163,6 +1164,11 @@
   flex-direction: column;
   align-items: center;
   gap: 0.7rem;
+  pointer-events: none;
+}
+
+.cyber-defense-overlay-content button {
+  pointer-events: auto;
 }
 
 .cyber-defense-mark {
@@ -1501,6 +1507,35 @@
   .cyber-defense-controls {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .cyber-defense-overlay {
+    padding: 0.4rem;
+  }
+
+  .cyber-defense-overlay-content {
+    gap: 0.25rem;
+  }
+
+  .cyber-defense-mark {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .cyber-defense-overlay h3 {
+    font-size: 1.1rem;
+    line-height: 1.1;
+  }
+
+  .cyber-defense-overlay p {
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+
+  .cyber-wave-button {
+    min-height: 2.2rem;
+    margin-top: 0.1rem;
+    padding: 0.4rem 0.8rem;
   }
 
   .cyber-defender-picker {
